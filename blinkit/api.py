@@ -45,8 +45,11 @@ def blinkit_po_webhook_v2(**kwargs):
 		# form-encoded / query-string request: keep the fields as sent
 		raw_body = json.dumps({k: v for k, v in (frappe.form_dict or {}).items() if k != "cmd"}, default=str)
 
-	# headers exactly as received (Api-Key included, not masked)
-	headers = dict(frappe.request.headers.items())
+	# save only these headers (values exactly as received; Api-Key not masked)
+	headers = {
+		"Content-Type": frappe.get_request_header("Content-Type") or "",
+		"Api-Key": api_key,
+	}
 
 	reply = {"success": True, "message": "PO received successfully", "data": {"po_status": "accepted"}}
 	try:
@@ -67,5 +70,4 @@ def blinkit_po_webhook_v2(**kwargs):
 		frappe.log_error(title="blinkit.api.blinkit_po_webhook_v2 save failed", message=frappe.get_traceback())
 		return _respond(False, "Could not save", {"po_status": "error"}, 500)
 
-	reply["data"]["name"] = doc.name
 	return _respond(reply["success"], reply["message"], reply["data"])
