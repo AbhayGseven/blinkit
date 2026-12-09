@@ -279,3 +279,8 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# Short URL: /api/method/blinkit_po_webhook_v2 -> blinkit.api.blinkit_po_webhook_v2
+override_whitelisted_methods = {
+	"blinkit_po_webhook_v2": "blinkit.api.blinkit_po_webhook_v2"
+}
